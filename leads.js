@@ -55,7 +55,7 @@ function interestFrom(sd, outcome, endedReason) {
 }
 
 // True when a live person spoke and then ended the call (not voicemail, a gatekeeper or a wrong number)
-const VOICEMAIL_RE = /message ?bank|you have reached|you've reached|not available|leave (a|your) message|after the (tone|beep)|voicemail|mailbox|is unavailable/i;
+const VOICEMAIL_RE = /message ?bank|you have reached|you've reached|not available|leave (a|your) message|after the (tone|beep)|voicemail|mailbox|is unavailable|screening|name and (the )?reason|reason for (your )?call|see if (this person|they) (is|are) available|stay on the line/i;
 function hungUpOnUs(message, outcome) {
   if (message.endedReason !== 'customer-ended-call') return false;
   if (/voicemail|gatekeeper|wrong number|callback/i.test(outcome || '')) return false;
