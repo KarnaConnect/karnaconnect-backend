@@ -29,7 +29,10 @@ const STATUSES = ['new', 'queued', 'no_answer', 'hot', 'wants_info', 'on_the_fen
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const daysAgo = (d) => d ? (Date.now() - new Date(d).getTime()) / 86400000 : Infinity;
-const dncrValid = (lead) => daysAgo(lead?.dncr_checked_at) <= DNCR_VALID_DAYS;
+// Adil manages Do Not Call Register washes himself (2026-12-02), so the app no longer blocks calls
+// on a missing wash. Set Railway env DNCR_CHECK=on to require a wash from the last 30 days again.
+const DNCR_REQUIRED = process.env.DNCR_CHECK === 'on';
+const dncrValid = (lead) => !DNCR_REQUIRED || daysAgo(lead?.dncr_checked_at) <= DNCR_VALID_DAYS;
 
 function unsubToken(email) {
   const secret = process.env.UNSUBSCRIBE_SECRET || process.env.SUPABASE_SERVICE_KEY || 'mash';

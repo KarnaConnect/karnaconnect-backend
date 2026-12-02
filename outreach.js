@@ -854,7 +854,7 @@ module.exports = function registerOutreach(app, { supabase, resend }) {
       }
       // DNCR wash results only cover calls in the 30 days after the wash
       const washed = (lead && lead.dncr_checked_at) || campaign.dnc_checked_at;
-      if (washed && (now - new Date(washed)) > 30 * 86400000) {
+      if (process.env.DNCR_CHECK === 'on' && washed && (now - new Date(washed)) > 30 * 86400000) {
         await supabase.from('campaign_contacts').update({ status: 'skipped', outcome: 'DNCR wash expired', ended_reason: 'Re-wash on the Do Not Call Register' }).eq('id', contact.id);
         continue;
       }
@@ -950,7 +950,7 @@ module.exports = function registerOutreach(app, { supabase, resend }) {
       }
       const isTest = lead?.source === 'Test';
       // Numbers from the lead list must have a Do Not Call Register wash from the last 30 days, like campaign calls
-      if (lead && !isTest) {
+      if (lead && !isTest && process.env.DNCR_CHECK === 'on') {
         const washedDaysAgo = lead.dncr_checked_at ? (Date.now() - new Date(lead.dncr_checked_at).getTime()) / 86400000 : Infinity;
         if (washedDaysAgo > 30) {
           return { error: `${lead.business_name || 'This lead'} has no Do Not Call Register wash from the last 30 days. Wash it on the Leads page (Download for DNCR wash, then Record DNCR wash) before calling.` };

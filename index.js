@@ -953,12 +953,12 @@ app.post('/campaigns', async (req, res) => {
     // our own do-not-call list, and calls are paced inside calling hours.
     if (await outreach.isSalesAgent(outboundAgentId)) {
       const washed = dncCheckedAt ? new Date(dncCheckedAt) : null;
-      if (!washed || isNaN(washed) || (Date.now() - washed.getTime()) > 30 * 86400000) {
+      if (process.env.DNCR_CHECK === 'on' && (!washed || isNaN(washed) || (Date.now() - washed.getTime()) > 30 * 86400000)) {
         return res.status(400).json({ error: 'Wash this list against the Do Not Call Register (within the last 30 days) and enter the date before creating a sales campaign.' });
       }
       const d = outreach.DEFAULT_SALES_CAMPAIGN;
       Object.assign(campaignRow, {
-        dnc_checked_at: dncCheckedAt,
+        dnc_checked_at: washed && !isNaN(washed) ? dncCheckedAt : null,
         timezone: settings.timezone || d.timezone,
         window_start: settings.windowStart || d.window_start,
         window_end: settings.windowEnd || d.window_end,
