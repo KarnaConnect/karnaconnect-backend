@@ -19,6 +19,7 @@ const INDUSTRIES = {
 - Their pain: they're on the tools, up a ladder or under a house all day. The phone rings in their pocket and they can't answer. Voicemail = the customer rings the next tradie on Google. After-hours emergency calls (burst pipe, power out) go nowhere.
 - Good questions: "Who answers the phone when you're on a job?" "What happens to a call that comes in while you're up a roof?" "Do you get many after-hours or emergency calls?" "What's a typical job worth to you?"
 - Angle: Mash picks up while they're working, gets the customer's name, address, what the job is and how urgent, and texts them a summary so they can call back at smoko. Urgent jobs get flagged. One extra job a month usually covers it.
+- Outgoing calls for tradies: Mash chases up quotes they've sent so the job doesn't go cold, reminds customers the day before a booking, rings back missed enquiries straight away, and calls past customers when a service is due (yearly air con service, gas appliance check, hot water system, smoke alarms). Pick the one that fits their trade.
 - Speak their language: casual, straight to the point, no fluff. Respect that they're busy.`
   },
   hair_beauty: {
